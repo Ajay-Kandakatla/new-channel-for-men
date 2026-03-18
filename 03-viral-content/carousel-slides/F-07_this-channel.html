@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Post F-07 | This Channel Is Brotherhood</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1080px;
+  background: #0a0a0a;
+  font-family: 'Inter', sans-serif;
+  color: #f5f0e8;
+}
+
+.slide {
+  width: 1080px;
+  height: 1080px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 80px;
+  overflow: hidden;
+}
+
+.slide-warm  { background: linear-gradient(145deg, #0d0d0d 0%, #1a1205 50%, #0d0d0d 100%); }
+.slide-cool  { background: linear-gradient(145deg, #0a0a12 0%, #05080f 100%); }
+.slide-deep  { background: linear-gradient(145deg, #0d0a0a 0%, #180c05 100%); }
+.slide-green { background: linear-gradient(145deg, #080d0a 0%, #041009 100%); }
+.slide-cta   { background: linear-gradient(145deg, #0a0d12 0%, #050a1a 100%); }
+
+.slide::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(212,175,55,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(212,175,55,0.05) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.corner-accent {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(212,175,55,0.7), transparent);
+}
+.corner-accent.tl { top: 60px; left: 60px; }
+.corner-accent.tl::after {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 2px; height: 100px;
+  background: linear-gradient(180deg, rgba(212,175,55,0.7), transparent);
+}
+.corner-accent.br { bottom: 60px; right: 60px; transform: rotate(180deg); }
+.corner-accent.br::after {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 2px; height: 100px;
+  background: linear-gradient(180deg, rgba(212,175,55,0.7), transparent);
+}
+
+.slide-num {
+  position: absolute; top: 58px; right: 70px;
+  font-size: 12px; font-weight: 500;
+  color: rgba(212,175,55,0.45);
+  letter-spacing: 3px; text-transform: uppercase;
+}
+
+.channel-tag {
+  position: absolute; bottom: 52px; right: 70px;
+  font-size: 13px; color: rgba(245,240,232,0.2);
+  letter-spacing: 2px;
+}
+
+.swipe-hint {
+  position: absolute; bottom: 52px; left: 70px;
+  font-size: 11px; color: rgba(245,240,232,0.15);
+  letter-spacing: 3px; text-transform: uppercase;
+}
+
+.content {
+  width: 100%; max-width: 880px;
+  text-align: center; z-index: 1;
+}
+
+.series-label {
+  font-size: 11px; font-weight: 700;
+  color: rgba(212,175,55,0.65);
+  letter-spacing: 5px; text-transform: uppercase;
+  margin-bottom: 45px;
+}
+
+.hook {
+  font-family: 'Playfair Display', serif;
+  font-size: 54px; font-weight: 700; line-height: 1.25;
+  color: #f5f0e8; margin-bottom: 45px;
+}
+
+.hook .gold { color: #d4af37; }
+
+.body {
+  font-size: 29px; font-weight: 300;
+  line-height: 1.75; color: rgba(245,240,232,0.78);
+}
+
+.body strong { color: #f5f0e8; font-weight: 500; }
+
+.divider {
+  width: 55px; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.75), transparent);
+  margin: 38px auto;
+}
+
+.italic-line {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-style: italic;
+  color: rgba(212,175,55,0.88); line-height: 1.45;
+}
+
+.cta-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px; font-weight: 700; line-height: 1.35;
+  color: #f5f0e8;
+}
+
+.cta-sub {
+  font-size: 21px; font-weight: 400;
+  color: rgba(245,240,232,0.4); letter-spacing: 1px;
+  margin-top: 18px;
+}
+
+.cta-action {
+  font-size: 18px; font-weight: 500;
+  color: rgba(212,175,55,0.75);
+  letter-spacing: 2px; margin-top: 28px;
+}
+
+.slide-separator { height: 8px; background: #1a1a1a; width: 100%; }
+</style>
+</head>
+<body>
+<div class="slide slide-deep">
+  <div class="corner-accent tl"></div>
+  <div class="corner-accent br"></div>
+  <div class="slide-num">01 / 04</div>
+  <div class="channel-tag">@mensrise.in</div>
+  <div class="swipe-hint">↓ Swipe</div>
+  <div class="content">
+    
+      <div class="series-label">Brotherhood · 7 of 7</div>
+      <div class="hook">This channel exists<br>because Indian men deserve<br>a space that <span class="gold">sees them.</span><br><br>Not to perform for.<br>Not to be judged in.</div>
+    
+  </div>
+</div>
+<div class="slide-separator"></div>
+<div class="slide slide-warm">
+  <div class="corner-accent tl"></div>
+  <div class="corner-accent br"></div>
+  <div class="slide-num">02 / 04</div>
+  <div class="channel-tag">@mensrise.in</div>
+  <div class="swipe-hint">↓ Swipe</div>
+  <div class="content">
+    
+      <div class="body">A space where the weight is named.<br>The wisdom is shared.<br><br><strong>And no one has to pretend<br>they're always fine.</strong></div>
+    
+  </div>
+</div>
+<div class="slide-separator"></div>
+<div class="slide slide-cool">
+  <div class="corner-accent tl"></div>
+  <div class="corner-accent br"></div>
+  <div class="slide-num">03 / 04</div>
+  <div class="channel-tag">@mensrise.in</div>
+  <div class="swipe-hint">↓ Swipe</div>
+  <div class="content">
+    
+      <div class="body">You found this page for a reason.<br><br>Something here spoke to something in you<br>that doesn't get spoken to often.</div>
+      <div class="divider"></div>
+      <div class="italic-line">That thing deserves more space<br>in your life.</div>
+    
+  </div>
+</div>
+<div class="slide-separator"></div>
+<div class="slide slide-cta">
+  <div class="corner-accent tl"></div>
+  <div class="corner-accent br"></div>
+  <div class="slide-num">04 / 04</div>
+  <div class="channel-tag">@mensrise.in</div>
+  
+  <div class="content">
+    
+      <div class="cta-main">You belong here.<br>This is your<br><span style="color:#d4af37">brotherhood.</span></div>
+      <div class="divider"></div>
+      <div class="cta-sub">Share with one Indian man who needs this space</div>
+      <div class="cta-action">↓ One tag. That's how we grow.</div>
+    
+  </div>
+</div>
+</body>
+</html>

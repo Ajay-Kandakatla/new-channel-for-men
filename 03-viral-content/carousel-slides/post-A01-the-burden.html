@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Post A-01 | The Burden</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    background: #0a0a0a;
+    font-family: 'Inter', sans-serif;
+    color: #f5f0e8;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px;
+    page-break-after: always;
+    overflow: hidden;
+  }
+
+  /* Slide backgrounds */
+  .slide-1 { background: linear-gradient(145deg, #0d0d0d 0%, #1a1205 50%, #0d0d0d 100%); }
+  .slide-2 { background: linear-gradient(145deg, #0a0a0a 0%, #12100a 100%); }
+  .slide-3 { background: linear-gradient(145deg, #0d0a0a 0%, #1a0d05 100%); }
+  .slide-cta { background: linear-gradient(145deg, #0a0d12 0%, #050a1a 100%); }
+
+  /* Decorative elements */
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 20% 20%, rgba(212,175,55,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(212,175,55,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .corner-accent {
+    position: absolute;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(212,175,55,0.8), transparent);
+  }
+  .corner-accent.top-left { top: 60px; left: 60px; }
+  .corner-accent.top-left::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px;
+    height: 120px;
+    background: linear-gradient(180deg, rgba(212,175,55,0.8), transparent);
+  }
+  .corner-accent.bottom-right {
+    bottom: 60px; right: 60px;
+    transform: rotate(180deg);
+  }
+  .corner-accent.bottom-right::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px;
+    height: 120px;
+    background: linear-gradient(180deg, rgba(212,175,55,0.8), transparent);
+  }
+
+  /* Slide number */
+  .slide-num {
+    position: absolute;
+    top: 60px;
+    right: 70px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(212,175,55,0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* Channel tag */
+  .channel-tag {
+    position: absolute;
+    bottom: 55px;
+    right: 70px;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 2px;
+  }
+
+  /* Content styles */
+  .content {
+    width: 100%;
+    max-width: 880px;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .series-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(212,175,55,0.7);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #f5f0e8;
+    margin-bottom: 50px;
+  }
+
+  .quote-text .highlight {
+    color: #d4af37;
+  }
+
+  .body-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.8);
+    margin-bottom: 30px;
+  }
+
+  .body-text strong {
+    color: #f5f0e8;
+    font-weight: 500;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.8), transparent);
+    margin: 40px auto;
+  }
+
+  .emphasis {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-style: italic;
+    color: rgba(212,175,55,0.9);
+    line-height: 1.4;
+    margin-top: 20px;
+  }
+
+  /* CTA slide specific */
+  .cta-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #f5f0e8;
+    margin-bottom: 40px;
+  }
+
+  .cta-sub {
+    font-size: 22px;
+    font-weight: 400;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 1px;
+  }
+
+  .tag-action {
+    font-size: 20px;
+    font-weight: 500;
+    color: rgba(212,175,55,0.8);
+    letter-spacing: 2px;
+    margin-top: 30px;
+  }
+
+  /* Swipe indicator */
+  .swipe-hint {
+    position: absolute;
+    bottom: 55px;
+    left: 70px;
+    font-size: 12px;
+    color: rgba(245,240,232,0.2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Separator between slides */
+  .slide-separator {
+    height: 8px;
+    background: #1a1a1a;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SLIDE 1 — HOOK ============ -->
+<div class="slide slide-1">
+  <div class="corner-accent top-left"></div>
+  <div class="corner-accent bottom-right"></div>
+  <div class="slide-num">01 / 04</div>
+  <div class="channel-tag">@mensrise.in</div>
+  <div class="swipe-hint">↓ Swipe</div>
+
+  <div class="content">
+    <div class="series-label">The Burden</div>
+    <div class="quote-text">
+      Indian men be carrying<br>
+      the weight of an entire family<br>
+      on their chest<br>
+      <span class="highlight">and wondering why they feel tired.</span>
+    </div>
+    <div class="divider"></div>
+    <div class="emphasis">Brother. That's not weakness.<br>That's a burden.</div>
+  </div>
+</div>
+
+<div class="slide-separator"></div>
+
+<!-- ============ SLIDE 2 — DEPTH ============ -->
+<div class="slide slide-2">
+  <div class="corner-accent top-left"></div>
+  <div class="corner-accent bottom-right"></div>
+  <div class="slide-num">02 / 04</div>
+  <div class="channel-tag">@mensrise.in</div>
+
+  <div class="content">
+    <div class="body-text">
+      You're paying rent for two homes.<br>
+      Answering calls at midnight.<br>
+      <strong>Holding your tears so nobody else<br>has to feel worse.</strong><br><br>
+      And still showing up the next morning.
+    </div>
+  </div>
+</div>
+
+<div class="slide-separator"></div>
+
+<!-- ============ SLIDE 3 — INSIGHT ============ -->
+<div class="slide slide-3">
+  <div class="corner-accent top-left"></div>
+  <div class="corner-accent bottom-right"></div>
+  <div class="slide-num">03 / 04</div>
+  <div class="channel-tag">@mensrise.in</div>
+
+  <div class="content">
+    <div class="body-text">
+      Nobody gave you a choice<br>about carrying this.<br><br>
+      You just woke up one day<br>and it was yours.
+    </div>
+    <div class="divider"></div>
+    <div class="emphasis">
+      That's not weakness.<br>
+      That's the heaviest kind of strength.
+    </div>
+  </div>
+</div>
+
+<div class="slide-separator"></div>
+
+<!-- ============ SLIDE 4 — CTA ============ -->
+<div class="slide slide-cta">
+  <div class="corner-accent top-left"></div>
+  <div class="corner-accent bottom-right"></div>
+  <div class="slide-num">04 / 04</div>
+  <div class="channel-tag">@mensrise.in</div>
+
+  <div class="content">
+    <div class="cta-text">
+      You're allowed to<br>
+      <span style="color:#d4af37">put it down</span><br>
+      sometimes.
+    </div>
+    <div class="divider"></div>
+    <div class="cta-sub">Save this · Share with a brother</div>
+    <div class="tag-action">↓ Tag someone who carries more than people know</div>
+  </div>
+</div>
+
+</body>
+</html>

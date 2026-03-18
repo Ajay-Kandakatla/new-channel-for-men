@@ -1,0 +1,106 @@
+[
+  {
+    "job": "bg_dark_gold_01",
+    "result": {
+      "prompt_id": "5dae8bbe-6540-420f-9400-36a00a75f7a5",
+      "number": 80,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "bg_dark_navy_smoke_01",
+    "result": {
+      "prompt_id": "49bfdcb2-6d06-4c12-8b56-219a7d0b0213",
+      "number": 81,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "bg_warm_amber_01",
+    "result": {
+      "prompt_id": "033d3495-6b68-4c42-8087-b2e025d583b9",
+      "number": 82,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "bg_dark_stone_01",
+    "result": {
+      "prompt_id": "8a01697a-f362-42ab-9e98-38376ee66b86",
+      "number": 83,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "bg_deep_burgundy_01",
+    "result": {
+      "prompt_id": "c86993cf-9c87-4cb0-a455-297bd57a3c80",
+      "number": 84,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "char_provider_01",
+    "result": {
+      "prompt_id": "c7b5c3d3-4664-4f04-bc4d-399ad8b445a9",
+      "number": 85,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "char_thinker_2am_01",
+    "result": {
+      "prompt_id": "165a7c94-0ee3-4a85-8eed-59ad90eb9bc2",
+      "number": 86,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "char_first_gen_01",
+    "result": {
+      "prompt_id": "5725e3f5-4cee-4d3d-a05b-d3a253faee5c",
+      "number": 87,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "char_brotherhood_01",
+    "result": {
+      "prompt_id": "d1f9248e-6d44-4382-a825-946207455f3c",
+      "number": 88,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "char_chanakya_01",
+    "result": {
+      "prompt_id": "f7cb8ace-2510-4eb6-8615-8e16d9f7c16f",
+      "number": 89,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "char_son_parent_01",
+    "result": {
+      "prompt_id": "a06fa06a-32d6-4779-a362-990387467498",
+      "number": 90,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "reel_cover_burden_01",
+    "result": {
+      "prompt_id": "3590d51c-caf0-445b-97ca-e8f04aa1fe2b",
+      "number": 91,
+      "node_errors": {}
+    }
+  },
+  {
+    "job": "reel_cover_chanakya_01",
+    "result": {
+      "prompt_id": "383e2e9a-682e-4256-ba89-f18dff0f3a14",
+      "number": 92,
+      "node_errors": {}
+    }
+  }
+]

@@ -1,0 +1,4 @@
+playwright
+instagrapi
+Pillow
+python-dotenv

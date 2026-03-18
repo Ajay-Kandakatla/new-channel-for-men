@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Post L-06 | The Loneliness Epidemic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; background: #0a0a0a; font-family: 'Inter', sans-serif; color: #f5f0e8; }
+
+  .slide {
+    width: 1080px; height: 1080px; position: relative;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 80px; page-break-after: always; overflow: hidden;
+  }
+  .slide .bg-image { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; z-index: 0; }
+  .slide .vignette { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,0.75) 100%); z-index: 1; }
+  .slide .top-bar, .slide .bottom-bar { position: absolute; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent 10%, #d4af37 50%, transparent 90%); z-index: 10; }
+  .slide .top-bar { top: 0; } .slide .bottom-bar { bottom: 0; }
+
+  .slide-num { position: absolute; top: 50px; right: 60px; font-size: 13px; font-weight: 500; color: rgba(212,175,55,0.5); letter-spacing: 3px; z-index: 10; }
+  .channel-tag { position: absolute; bottom: 45px; right: 60px; font-size: 14px; font-weight: 500; color: rgba(245,240,232,0.3); letter-spacing: 2px; z-index: 10; }
+  .swipe-hint { position: absolute; bottom: 45px; left: 60px; font-size: 12px; color: rgba(245,240,232,0.2); letter-spacing: 2px; text-transform: uppercase; z-index: 10; }
+  .source { position: absolute; bottom: 75px; left: 0; right: 0; text-align: center; font-size: 13px; color: rgba(245,240,232,0.3); letter-spacing: 1px; z-index: 10; }
+  .music-tag { position: absolute; top: 50px; left: 60px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: rgba(245,240,232,0.3); letter-spacing: 2px; text-transform: uppercase; z-index: 10; }
+  .music-tag .bars { display: flex; gap: 2px; align-items: flex-end; height: 14px; }
+  .music-tag .bar { width: 3px; background: rgba(212,175,55,0.5); border-radius: 1px; }
+  .music-tag .bar:nth-child(1) { height: 6px; } .music-tag .bar:nth-child(2) { height: 12px; }
+  .music-tag .bar:nth-child(3) { height: 8px; } .music-tag .bar:nth-child(4) { height: 14px; }
+
+  .content { width: 100%; max-width: 900px; text-align: center; z-index: 5; position: relative; }
+  .series-label { font-size: 13px; font-weight: 700; color: #d4af37; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 45px; }
+  .headline { font-family: 'Playfair Display', serif; font-size: 50px; font-weight: 900; line-height: 1.2; color: #ffffff; margin-bottom: 35px; text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
+  .headline .gold { color: #d4af37; }
+  .body-text { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 300; line-height: 1.8; color: rgba(245,240,232,0.85); margin-bottom: 25px; text-shadow: 0 1px 10px rgba(0,0,0,0.5); }
+  .body-text strong { color: #ffffff; font-weight: 600; }
+  .body-text .gold { color: #d4af37; font-weight: 500; }
+  .divider { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, #d4af37, transparent); margin: 35px auto; }
+  .emphasis { font-family: 'Playfair Display', serif; font-size: 36px; font-style: italic; color: rgba(212,175,55,0.9); line-height: 1.4; text-shadow: 0 1px 10px rgba(0,0,0,0.5); }
+
+  .big-stat { font-family: 'Playfair Display', serif; font-size: 80px; font-weight: 900; color: #d4af37; margin: 10px 0; text-shadow: 0 0 40px rgba(212,175,55,0.3); }
+  .stat-label { font-size: 22px; font-weight: 400; color: rgba(245,240,232,0.6); letter-spacing: 2px; }
+
+  /* Country section */
+  .country-label {
+    font-size: 14px; font-weight: 700; color: #d4af37;
+    letter-spacing: 5px; text-transform: uppercase; margin-bottom: 20px;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 20px 0;
+    text-align: left;
+    max-width: 700px;
+    margin-left: auto; margin-right: auto;
+  }
+  .timeline .age {
+    display: flex; align-items: flex-start; gap: 20px;
+  }
+  .timeline .age-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: #d4af37;
+    min-width: 120px; text-align: right;
+    padding-top: 3px;
+  }
+  .timeline .age-text {
+    font-size: 24px; font-weight: 300; color: rgba(245,240,232,0.8);
+    line-height: 1.5; padding-left: 20px;
+    border-left: 2px solid rgba(212,175,55,0.3);
+  }
+
+  .cta-main { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 700; line-height: 1.3; color: #ffffff; margin-bottom: 35px; text-shadow: 0 2px 15px rgba(0,0,0,0.5); }
+  .cta-action { font-size: 18px; font-weight: 600; color: rgba(212,175,55,0.8); letter-spacing: 3px; text-transform: uppercase; }
+  .cta-sub { font-size: 22px; font-weight: 400; color: rgba(245,240,232,0.5); letter-spacing: 1px; margin-bottom: 25px; }
+
+  .slide-separator { height: 8px; background: #1a1a1a; width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- ============ SLIDE 1 — HOOK ============ -->
+<div class="slide">
+  <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1501426026826-31c667bdf23d?w=1080&q=80'); filter: brightness(0.15) saturate(0.3);"></div>
+  <div class="vignette"></div>
+  <div class="top-bar"></div>
+  <div class="bottom-bar"></div>
+  <div class="music-tag">
+    <div class="bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+    Kun Faya Kun — Instrumental
+  </div>
+  <div class="slide-num">01 / 05</div>
+  <div class="channel-tag">@mensrise.in</div>
+  <div class="swipe-hint">SWIPE →</div>
+
+  <div class="content">
+    <div class="series-label">Real Data — Global</div>
+    <div class="headline">
+      <span class="gold">1 in 5</span> men say they<br>
+      have no close friends.
+    </div>
+    <div class="divider"></div>
+    <div class="body-text">
+      In 1990, it was 1 in 20.
+    </div>
+    <div class="divider"></div>
+    <div class="emphasis">
+      Male loneliness isn't a phase.<br>
+      It's a global epidemic.
+    </div>
+  </div>
+  <div class="source">Source: Survey Center on American Life</div>
+</div>
+
+<div class="slide-separator"></div>
+
+<!-- ============ SLIDE 2 — JAPAN ============ -->
+<div class="slide">
+  <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=1080&q=80'); filter: brightness(0.18) saturate(0.3);"></div>
+  <div class="vignette"></div>
+  <div class="top-bar"></div>
+  <div class="bottom-bar"></div>
+  <div class="slide-num">02 / 05</div>
+  <div class="channel-tag">@mensrise.in</div>
+
+  <div class="content">
+    <div class="country-label">Japan</div>
+    <div class="big-stat">1,000,000</div>
+    <div class="body-text">
+      men have <strong>completely withdrawn</strong><br>from society.
+    </div>
+    <div class="body-text">
+      They're called <span class="gold">hikikomori.</span>
+    </div>
+    <div class="divider"></div>
+    <div class="body-text">
+      They haven't left their rooms in years.<br>
+      Their families leave food outside their door.
+    </div>
+    <div class="divider"></div>
+    <div class="emphasis">
+      The world's third-largest economy<br>
+      has a million men who've given up.
+    </div>
+  </div>
+</div>
+
+<div class="slide-separator"></div>
+
+<!-- ============ SLIDE 3 — INDIA ============ -->
+<div class="slide">
+  <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1080&q=80'); filter: brightness(0.18) saturate(0.3);"></div>
+  <div class="vignette"></div>
+  <div class="top-bar"></div>
+  <div class="bottom-bar"></div>
+  <div class="slide-num">03 / 05</div>
+  <div class="channel-tag">@mensrise.in</div>
+
+  <div class="content">
+    <div class="country-label">India</div>
+    <div class="body-text">
+      Men gather everywhere —<br>
+      chai stalls, offices, trains.
+    </div>
+    <div class="divider"></div>
+    <div class="body-text">
+      But ask an Indian man:<br>
+      <span class="gold">"Who do you really talk to?"</span>
+    </div>
+    <div class="body-text">
+      The answer is usually silence.
+    </div>
+    <div class="divider"></div>
+    <div class="body-text">
+      We have a million acquaintances<br>
+      and <strong>zero conversations that matter.</strong>
+    </div>
+    <div class="divider"></div>
+    <div class="emphasis">Surrounded by people.<br>Completely alone.</div>
+  </div>
+</div>
+
+<div class="slide-separator"></div>
+
+<!-- ============ SLIDE 4 — THE PATTERN ============ -->
+<div class="slide">
+  <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1493612276216-ee3925520721?w=1080&q=80'); filter: brightness(0.12) saturate(0.3);"></div>
+  <div class="vignette"></div>
+  <div class="top-bar"></div>
+  <div class="bottom-bar"></div>
+  <div class="slide-num">04 / 05</div>
+  <div class="channel-tag">@mensrise.in</div>
+
+  <div class="content">
+    <div class="body-text" style="margin-bottom: 10px;">
+      The pattern is the same everywhere:
+    </div>
+    <div class="timeline">
+      <div class="age"><div class="age-label">As boys</div><div class="age-text">we had best friends</div></div>
+      <div class="age"><div class="age-label">As teenagers</div><div class="age-text">we had groups</div></div>
+      <div class="age"><div class="age-label">As men</div><div class="age-text">we have... contacts</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="body-text">
+      Somewhere between 18 and 30,<br>
+      men stop making friends<br>
+      and start making excuses.
+    </div>
+    <div class="divider"></div>
+    <div class="emphasis">"I'm just busy, bro."</div>
+  </div>
+</div>
+
+<div class="slide-separator"></div>
+
+<!-- ============ SLIDE 5 — CTA ============ -->
+<div class="slide">
+  <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1080&q=80'); filter: brightness(0.15) saturate(0.3);"></div>
+  <div class="vignette"></div>
+  <div class="top-bar"></div>
+  <div class="bottom-bar"></div>
+  <div class="slide-num">05 / 05</div>
+  <div class="channel-tag">@mensrise.in</div>
+
+  <div class="content">
+    <div class="cta-main">
+      <span style="color:#d4af37">Call him.</span>
+    </div>
+    <div class="cta-sub">
+      Not to ask for something.<br>
+      Just to ask how he's doing.
+    </div>
+    <div class="divider"></div>
+    <div class="body-text">
+      The friend you haven't heard from?<br>
+      He's not busy.<br>
+      <strong>He's drowning quietly.</strong>
+    </div>
+    <div class="divider"></div>
+    <div class="cta-sub">Share this. Then actually make that call.</div>
+    <div class="cta-action">@mensrise.in</div>
+  </div>
+</div>
+
+</body>
+</html>
